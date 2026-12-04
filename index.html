@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LE·R 虚拟娱乐公司 | 你的明星梦，在这里开机</title>
-<meta name="description" content="LE·R 虚拟娱乐公司——隶属于 LaswI Studio。虚拟偶像、音乐、舞台与内容创作，让每一个想发光的你被看见。" />
-<link rel="icon" href="assets/ler-logo.png" />
+<title>星轨 Star Orbit | 实现你的明星梦</title>
+<meta name="description" content="星轨 Star Orbit 虚拟娱乐公司——虚拟偶像、音乐、舞台与内容创作，让每一个想发光的你被看见。" />
+<link rel="icon" href="assets/star-orbit-logo.jpg" />
 <style>
 :root{
   --blue:#1155ff; --blue-dark:#0738c8; --blue-light:#5b8cff; --ink:#0b1024;
@@ -41,6 +41,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-ser
 .hero h1{font-size:clamp(88px,13vw,190px);margin:26px 0 8px;color:var(--blue);position:relative}
 .hero h1 .cut{-webkit-text-stroke:3px var(--blue);color:transparent}
 .hero h1 .dot{color:var(--yellow);-webkit-text-stroke:0}
+.hero .en-name{font-size:clamp(20px,2.6vw,38px);font-weight:900;letter-spacing:.24em;color:var(--blue);margin-top:-6px}
 .hero .kicker{font-size:clamp(26px,3vw,44px);font-weight:900;margin:10px 0 18px}
 .hero .kicker em{color:var(--blue);font-style:normal;background:var(--yellow);padding:0 12px;border-radius:12px;transform:rotate(-2deg);display:inline-block}
 .hero p.lead{font-size:17px;color:#4b5878;max-width:510px;margin-bottom:32px}
@@ -75,7 +76,7 @@ section{padding:110px 6vw;position:relative}
 .about{background:#fff}
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
 .about-card{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:50px;min-height:420px;position:relative;overflow:hidden}
-.about-card:after{content:"LE·R";position:absolute;font-size:220px;font-weight:900;color:rgba(255,255,255,.08);bottom:-60px;right:-30px;letter-spacing:-.08em}
+.about-card:after{content:"星轨";position:absolute;font-size:220px;font-weight:900;color:rgba(255,255,255,.08);bottom:-60px;right:-30px;letter-spacing:-.08em}
 .about-card h3{font-size:42px;line-height:1.15;margin:22px 0 18px;max-width:520px}
 .about-card p{max-width:470px;opacity:.9;font-size:16px}
 .tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
@@ -88,13 +89,6 @@ section{padding:110px 6vw;position:relative}
 .color-card h4{font-size:28px;font-weight:900;margin-bottom:8px}
 .color-card p{font-size:14px;font-weight:600;opacity:.75}
 .color-card .big-num{position:absolute;right:24px;bottom:4px;font-size:90px;font-weight:900;opacity:.25;line-height:1}
-.poster-card{background:var(--mist);border-radius:var(--r-xl);padding:34px;display:flex;gap:34px;align-items:center;margin-top:28px;border:2px solid var(--line);flex-wrap:wrap}
-.poster-card img{width:180px;border-radius:var(--r-md);box-shadow:0 16px 40px rgba(17,85,255,.2);filter:drop-shadow(0 0 14px rgba(17,85,255,.18))}
-.poster-card .txt{flex:1;min-width:220px}
-.poster-card h4{font-size:28px;margin-bottom:10px}
-.poster-card p{color:#64718f;font-size:15px}
-.poster-card .link{margin-top:16px;display:inline-block;color:var(--blue);font-weight:900;text-decoration:none;border-bottom:3px solid var(--yellow)}
-
 /* recruitment tiles */
 .recruit{background:var(--mist)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:18px}
@@ -102,7 +96,6 @@ section{padding:110px 6vw;position:relative}
 .tile:hover{transform:translateY(-10px) scale(1.02);box-shadow:9px 12px 0 var(--ink);z-index:2}
 .tile .ico{font-size:30px}
 .tile h4{font-size:21px;font-weight:900}
-.tile small{font-size:12px;font-weight:800;opacity:.7;display:block;margin-top:4px}
 .tile .arrow{position:absolute;right:18px;top:16px;font-size:20px;opacity:0;transform:translate(-8px,8px);transition:.25s}
 .tile:hover .arrow{opacity:1;transform:none}
 .tile.blue{background:var(--blue);color:#fff}.tile.mint{background:var(--mint)}.tile.yellow{background:var(--yellow)}.tile.coral{background:var(--coral);color:#fff}.tile.white{background:#fff}.tile.ink{background:var(--ink);color:#fff}.tile.wide{grid-column:span 2}.tile.tall{grid-row:span 2}
@@ -162,8 +155,6 @@ footer a{color:var(--mint);text-decoration:none}
 .modal-box .mico{font-size:42px}
 .modal-box h3{font-size:34px;margin:10px 0}
 .modal-box p{color:#64718f;margin-bottom:12px}
-.modal-box .meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.modal-box .meta span{background:var(--mist);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}
 .modal-box .btn{box-shadow:4px 4px 0 var(--ink)}
 
 /* reveal */
@@ -194,7 +185,7 @@ footer a{color:var(--mint);text-decoration:none}
 <body>
 
 <nav class="nav">
-  <div class="brand"><img src="assets/ler-logo.png" alt="LE·R"><span>LE·R</span></div>
+  <div class="brand"><img src="assets/star-orbit-logo.jpg" alt="星轨 Star Orbit"><span>星轨 Star Orbit</span></div>
   <div class="nav-links" id="navLinks">
     <a href="#about" data-i18n="nav.about">关于我们</a>
     <a href="#recruit" data-i18n="nav.recruit">加入我们</a>
@@ -211,13 +202,14 @@ footer a{color:var(--mint);text-decoration:none}
 <header class="hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><i></i><span data-i18n="hero.eyebrow">LE·R 娱乐 × LaswI Studio</span></span>
-      <h1 class="display"><span class="cut">LE</span><span class="dot">·</span><span class="cut">R</span></h1>
+      <span class="eyebrow"><i></i><span data-i18n="hero.eyebrow">星轨 Star Orbit 娱乐</span></span>
+      <h1 class="display"><span class="cut">星轨</span><span class="dot">·</span></h1>
+      <div class="en-name">STAR ORBIT</div>
       <div class="kicker" data-i18n="hero.kicker">虚拟娱乐公司 <em>招聘中</em></div>
       <p class="lead" data-i18n="hero.lead">你有明星梦吗？这里是一个只供虚拟娱乐的世界——练习生、歌手、舞者、创作者，和我们一起把想象搬上舞台。</p>
       <div class="hero-actions">
         <a href="#recruit" class="btn primary"><span data-i18n="hero.cta1">立即报名</span> ↗</a>
-        <a href="#about" class="btn ghost"><span data-i18n="hero.cta2">了解 LE·R</span> ↓</a>
+        <a href="#about" class="btn ghost"><span data-i18n="hero.cta2">了解星轨</span> ↓</a>
       </div>
     </div>
     <div class="hero-media">
@@ -225,7 +217,7 @@ footer a{color:var(--mint);text-decoration:none}
         <video autoplay muted loop playsinline poster="assets/hello-poster.jpg">
           <source src="assets/hello.mp4" type="video/mp4">
         </video>
-        <div class="video-label"><small data-i18n="hero.videoSmall">WELCOME TO</small><strong data-i18n="hero.videoBig">LE·R WORLD</strong></div>
+        <div class="video-label"><small data-i18n="hero.videoSmall">WELCOME TO</small><strong data-i18n="hero.videoBig">STAR ORBIT</strong></div>
       </div>
       <div class="star s1">✦</div><div class="star s2">✧</div>
     </div>
@@ -237,23 +229,19 @@ footer a{color:var(--mint);text-decoration:none}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="sec-num">01 / ABOUT</div><h2 class="sec-title"><span data-i18n="about.title1">不只是公司</span><br><span data-i18n="about.title2">更是一个舞台</span></h2></div>
-      <p class="sec-desc" data-i18n="about.desc">LE·R 隶属于 LaswI Studio，是一间专注于虚拟偶像、音乐、舞蹈与内容创作的虚拟娱乐公司。</p>
+      <p class="sec-desc" data-i18n="about.desc">星轨 Star Orbit 是一间专注于虚拟偶像、音乐、舞蹈与内容创作的虚拟娱乐公司。</p>
     </div>
     <div class="about-grid reveal">
       <div class="about-card">
-        <span class="eyebrow" style="background:#fff;color:var(--blue)">LE·R / VIRTUAL ENTERTAINMENT</span>
+        <span class="eyebrow" style="background:#fff;color:var(--blue)">STAR ORBIT / VIRTUAL ENTERTAINMENT</span>
         <h3 data-i18n="about.headline">让每一个想发光的你，都被看见。</h3>
         <p data-i18n="about.body">我们以虚拟的方式重新定义娱乐：不设边界、不限外形、只真实地表达。这里是属于创作者和梦想家的公司。</p>
         <div class="tag-row"><span class="tag" data-i18n="about.tag1">虚拟偶像</span><span class="tag" data-i18n="about.tag2">原创音乐</span><span class="tag" data-i18n="about.tag3">舞台企划</span><span class="tag" data-i18n="about.tag4">内容创作</span></div>
       </div>
       <div class="about-side">
         <div class="color-card mint"><h4 data-i18n="about.card1t">只供虚拟娱乐</h4><p data-i18n="about.card1d">请勿上升高度，不喜勿喷。我们认真做梦，也认真创作。</p><div class="big-num">01</div></div>
-        <div class="color-card yellow"><h4 data-i18n="about.card2t">LaswI Studio 旗下</h4><p data-i18n="about.card2d">与 Studio 的设计、音乐和技术团队一起工作。</p><div class="big-num">02</div></div>
+        <div class="color-card yellow"><h4 data-i18n="about.card2t">实现你的明星梦</h4><p data-i18n="about.card2d">星轨，让每一个梦想都有自己的轨道。</p><div class="big-num">02</div></div>
       </div>
-    </div>
-    <div class="poster-card reveal">
-      <img src="assets/recruit-poster.jpg" alt="LE·R 招聘海报">
-      <div class="txt"><h4 data-i18n="about.posterT">来自官方招聘表的说明</h4><p data-i18n="about.posterD">我们保留了原招聘海报里的两条 READ ME：本公司仅供虚拟娱乐，请勿上升高度；本公司隶属于 LaswI Studio 旗下。加入了你，就是 LE·R 家族的一员。</p><a class="link" href="#recruit" data-i18n="about.posterLink">查看全部职位 →</a></div>
     </div>
   </div>
 </section>
@@ -275,7 +263,7 @@ footer a{color:var(--mint);text-decoration:none}
       <div class="step"><h4 data-i18n="process.s1t">选择职位</h4><p data-i18n="process.s1d">在上方找到你想尝试的方向，点击查看详情。</p></div>
       <div class="step"><h4 data-i18n="process.s2t">发送邮件</h4><p data-i18n="process.s2d">把你的想法、作品或自我介绍发给我们。</p></div>
       <div class="step"><h4 data-i18n="process.s3t">线上沟通</h4><p data-i18n="process.s3d">我们会与你聊一聊风格、时间和想做的事。</p></div>
-      <div class="step"><h4 data-i18n="process.s4t">正式加入</h4><p data-i18n="process.s4d">签下 LE·R 家族的身份，开启你的第一支企划。</p></div>
+      <div class="step"><h4 data-i18n="process.s4t">正式加入</h4><p data-i18n="process.s4d">签下星轨家族的身份，开启你的第一支企划。</p></div>
     </div>
   </div>
 </section>
@@ -295,7 +283,7 @@ footer a{color:var(--mint);text-decoration:none}
   <div class="wrap reveal">
     <div class="sec-num">05 / PARTNERS</div><h2 class="sec-title" data-i18n="partners.title">和谁一起玩</h2>
     <div class="partner-row">
-      <div class="partner">LaswI Studio<span>PARENT STUDIO</span></div>
+      <div class="partner">LaswI Studio<span>PARTNER STUDIO</span></div>
       <div class="partner">HayMusic<span>MUSIC LABEL</span></div>
     </div>
   </div>
@@ -304,12 +292,12 @@ footer a{color:var(--mint);text-decoration:none}
 <section class="contact" id="contact">
   <div class="reveal">
     <h2><span data-i18n="contact.title1">准备好</span> <span data-i18n="contact.title2">发光了吗？</span></h2>
-    <p data-i18n="contact.desc">给我们写封邮件，告诉我们你想成为 LE·R 家族的哪一颗星。</p>
+    <p data-i18n="contact.desc">给我们写封邮件，告诉我们你想成为星轨家族的哪一颗星。</p>
     <a class="mail" href="mailto:3199704668@qq.com">3199704668@qq.com ✉</a>
   </div>
 </section>
 
-<footer><div>© 2026 LE·R Entertainment · LaswI Studio</div><div data-i18n="footer.note">本站为虚拟娱乐设定展示 · 请勿上升高度</div><div><a href="#top">Back to top ↑</a></div></footer>
+<footer><div>© 2026 星轨 Star Orbit Entertainment</div><div data-i18n="footer.note">本站为虚拟娱乐设定展示 · 请勿上升高度</div><div><a href="#top">Back to top ↑</a></div></footer>
 
 <div class="overlay" id="overlay">
   <div class="modal-box" id="modalBox"></div>
@@ -319,62 +307,56 @@ footer a{color:var(--mint);text-decoration:none}
 const LANGS = {
   zh:{
     "nav.about":"关于我们","nav.recruit":"加入我们","nav.works":"企划作品","nav.partners":"合作伙伴","nav.contact":"联系我们",
-    "hero.eyebrow":"LE·R 娱乐 × LaswI Studio","hero.kicker":"虚拟娱乐公司 <em>招聘中</em>","hero.lead":"你有明星梦吗？这里是一个只供虚拟娱乐的世界——练习生、歌手、舞者、创作者，和我们一起把想象搬上舞台。","hero.cta1":"立即报名","hero.cta2":"了解 LE·R","hero.videoSmall":"WELCOME TO","hero.videoBig":"LE·R WORLD","hero.scroll":"SCROLL TO EXPLORE ↓",
-    "about.title1":"不只是公司","about.title2":"更是一个舞台","about.desc":"LE·R 隶属于 LaswI Studio，是一间专注于虚拟偶像、音乐、舞蹈与内容创作的虚拟娱乐公司。","about.headline":"让每一个想发光的你，都被看见。","about.body":"我们以虚拟的方式重新定义娱乐：不设边界、不限外形，只真实地表达。这里是属于创作者和梦想家的公司。","about.tag1":"虚拟偶像","about.tag2":"原创音乐","about.tag3":"舞台企划","about.tag4":"内容创作","about.card1t":"只供虚拟娱乐","about.card1d":"请勿上升高度，不喜勿喷。我们认真做梦，也认真创作。","about.card2t":"LaswI Studio 旗下","about.card2d":"与 Studio 的设计、音乐和技术团队一起工作。","about.posterT":"来自官方招聘表的说明","about.posterD":"我们保留了原招聘海报里的两条 READ ME：本公司仅供虚拟娱乐，请勿上升高度；本公司隶属于 LaswI Studio 旗下。加入了你，就是 LE·R 家族的一员。","about.posterLink":"查看全部职位 →",
+    "hero.eyebrow":"星轨 Star Orbit 娱乐","hero.kicker":"虚拟娱乐公司 <em>招聘中</em>","hero.lead":"你有明星梦吗？这里是一个只供虚拟娱乐的世界——练习生、歌手、舞者、创作者，和我们一起把想象搬上舞台。","hero.cta1":"立即报名","hero.cta2":"了解星轨","hero.videoSmall":"WELCOME TO","hero.videoBig":"STAR ORBIT","hero.scroll":"SCROLL TO EXPLORE ↓",
+    "about.title1":"不只是公司","about.title2":"更是一个舞台","about.desc":"星轨 Star Orbit 是一间专注于虚拟偶像、音乐、舞蹈与内容创作的虚拟娱乐公司。","about.headline":"让每一个想发光的你，都被看见。","about.body":"我们以虚拟的方式重新定义娱乐：不设边界、不限外形，只真实地表达。这里是属于创作者和梦想家的公司。","about.tag1":"虚拟偶像","about.tag2":"原创音乐","about.tag3":"舞台企划","about.tag4":"内容创作","about.card1t":"只供虚拟娱乐","about.card1d":"请勿上升高度，不喜勿喷。我们认真做梦，也认真创作。","about.card2t":"实现你的明星梦","about.card2d":"星轨，让每一个梦想都有自己的轨道。",
     "recruit.title1":"找到你的","recruit.title2":"专属位置","recruit.desc":"点击任意职位查看详情。这里没有标准答案，只有属于你的发光方式。",
-    "process.title":"加入流程","process.desc":"从投递到出道，每一步都有人陪你走。","process.s1t":"选择职位","process.s1d":"在上方找到你想尝试的方向，点击查看详情。","process.s2t":"发送邮件","process.s2d":"把你的想法、作品或自我介绍发给我们。","process.s3t":"线上沟通","process.s3d":"我们会与你聊一聊风格、时间和想做的事。","process.s4t":"正式加入","process.s4d":"签下 LE·R 家族的身份，开启你的第一支企划。",
+    "process.title":"加入流程","process.desc":"从投递到出道，每一步都有人陪你走。","process.s1t":"选择职位","process.s1d":"在上方找到你想尝试的方向，点击查看详情。","process.s2t":"发送邮件","process.s2d":"把你的想法、作品或自我介绍发给我们。","process.s3t":"线上沟通","process.s3d":"我们会与你聊一聊风格、时间和想做的事。","process.s4t":"正式加入","process.s4d":"签下星轨家族的身份，开启你的第一支企划。",
     "works.title":"我们在做的事","works.desc":"音乐、舞台、视觉——每个企划都是一个新世界。","works.c1chip":"MUSIC","works.c1t":"虚拟歌手企划","works.c1d":"用声音塑造角色，用音乐讲述故事。","works.c2chip":"STAGE","works.c2t":"舞台与舞蹈","works.c2d":"从编舞到灯光，把想象搬上舞台。","works.c3chip":"CONTENT","works.c3t":"内容与日常","works.c3d":"记录家族日常，让虚拟世界有温度。",
-    "partners.title":"和谁一起玩","contact.title1":"准备好","contact.title2":"发光了吗？","contact.desc":"给我们写封邮件，告诉我们你想成为 LE·R 家族的哪一颗星。","footer.note":"本站为虚拟娱乐设定展示 · 请勿上升高度",
+    "partners.title":"和谁一起玩","contact.title1":"准备好","contact.title2":"发光了吗？","contact.desc":"给我们写封邮件，告诉我们你想成为星轨家族的哪一颗星。","footer.note":"本站为虚拟娱乐设定展示 · 请勿上升高度",
     "modal.apply":"邮件报名","modal.close":"关闭"
   },
   "zh-TW":{
     "nav.about":"關於我們","nav.recruit":"加入我們","nav.works":"企劃作品","nav.partners":"合作夥伴","nav.contact":"聯繫我們",
-    "hero.eyebrow":"LE·R 娛樂 × LaswI Studio","hero.kicker":"虛擬娛樂公司 <em>招聘中</em>","hero.lead":"你有明星夢嗎？這裡是一個只供虛擬娛樂的世界——練習生、歌手、舞者、創作者，和我們一起把想像搬上舞台。","hero.cta1":"立即報名","hero.cta2":"了解 LE·R","hero.videoSmall":"WELCOME TO","hero.videoBig":"LE·R WORLD","hero.scroll":"SCROLL TO EXPLORE ↓",
-    "about.title1":"不只是公司","about.title2":"更是一個舞台","about.desc":"LE·R 隸屬於 LaswI Studio，是一間專注於虛擬偶像、音樂、舞蹈與內容創作的虛擬娛樂公司。","about.headline":"讓每一個想發光的你，都被看見。","about.body":"我們以虛擬的方式重新定義娛樂：不設邊界、不限外形，只真實地表達。這裡是屬於創作者和夢想家的公司。","about.tag1":"虛擬偶像","about.tag2":"原創音樂","about.tag3":"舞台企劃","about.tag4":"內容創作","about.card1t":"只供虛擬娛樂","about.card1d":"請勿上升高度，不喜勿噴。我們認真做夢，也認真創作。","about.card2t":"LaswI Studio 旗下","about.card2d":"與 Studio 的設計、音樂和技術團隊一起工作。","about.posterT":"來自官方招聘表的說明","about.posterD":"我們保留了原招聘海報裡的兩條 READ ME：本公司僅供虛擬娛樂，請勿上升高度；本公司隸屬於 LaswI Studio 旗下。加入了你，就是 LE·R 家族的一員。","about.posterLink":"查看全部職位 →",
+    "hero.eyebrow":"星轨 Star Orbit 娛樂","hero.kicker":"虛擬娛樂公司 <em>招聘中</em>","hero.lead":"你有明星夢嗎？這裡是一個只供虛擬娛樂的世界——練習生、歌手、舞者、創作者，和我們一起把想像搬上舞台。","hero.cta1":"立即報名","hero.cta2":"了解星轨","hero.videoSmall":"WELCOME TO","hero.videoBig":"STAR ORBIT","hero.scroll":"SCROLL TO EXPLORE ↓",
+    "about.title1":"不只是公司","about.title2":"更是一個舞台","about.desc":"星轨 Star Orbit 是一間專注於虛擬偶像、音樂、舞蹈與內容創作的虛擬娛樂公司。","about.headline":"讓每一個想發光的你，都被看見。","about.body":"我們以虛擬的方式重新定義娛樂：不設邊界、不限外形，只真實地表達。這裡是屬於創作者和夢想家的公司。","about.tag1":"虛擬偶像","about.tag2":"原創音樂","about.tag3":"舞台企劃","about.tag4":"內容創作","about.card1t":"只供虛擬娛樂","about.card1d":"請勿上升高度，不喜勿噴。我們認真做夢，也認真創作。","about.card2t":"實現你的明星夢","about.card2d":"星轨，讓每一個夢想都有自己的軌道。",
     "recruit.title1":"找到你的","recruit.title2":"專屬位置","recruit.desc":"點擊任意職位查看詳情。這裡沒有標準答案，只有屬於你的發光方式。",
-    "process.title":"加入流程","process.desc":"從投遞到出道，每一步都有人陪你走。","process.s1t":"選擇職位","process.s1d":"在上方找到你想嘗試的方向，點擊查看詳情。","process.s2t":"發送郵件","process.s2d":"把你的想法、作品或自我介紹發給我們。","process.s3t":"線上溝通","process.s3d":"我們會與你聊一聊風格、時間和想做的事。","process.s4t":"正式加入","process.s4d":"簽下 LE·R 家族的身份，開啟你的第一支企劃。",
+    "process.title":"加入流程","process.desc":"從投遞到出道，每一步都有人陪你走。","process.s1t":"選擇職位","process.s1d":"在上方找到你想嘗試的方向，點擊查看詳情。","process.s2t":"發送郵件","process.s2d":"把你的想法、作品或自我介紹發給我們。","process.s3t":"線上溝通","process.s3d":"我們會與你聊一聊風格、時間和想做的事。","process.s4t":"正式加入","process.s4d":"簽下星轨家族的身份，開啟你的第一支企劃。",
     "works.title":"我們在做的事","works.desc":"音樂、舞台、視覺——每個企劃都是一個新世界。","works.c1chip":"MUSIC","works.c1t":"虛擬歌手企劃","works.c1d":"用聲音塑造角色，用音樂講述故事。","works.c2chip":"STAGE","works.c2t":"舞台與舞蹈","works.c2d":"從編舞到燈光，把想像搬上舞台。","works.c3chip":"CONTENT","works.c3t":"內容與日常","works.c3d":"記錄家族日常，讓虛擬世界有溫度。",
-    "partners.title":"和誰一起玩","contact.title1":"準備好","contact.title2":"發光了嗎？","contact.desc":"給我們寫封郵件，告訴我們你想成為 LE·R 家族的哪一颗星。","footer.note":"本站為虛擬娛樂設定展示 · 請勿上升高度",
+    "partners.title":"和誰一起玩","contact.title1":"準備好","contact.title2":"發光了嗎？","contact.desc":"給我們寫封郵件，告訴我們你想成為星轨家族的哪一颗星。","footer.note":"本站為虛擬娛樂設定展示 · 請勿上升高度",
     "modal.apply":"郵件報名","modal.close":"關閉"
   },
   en:{
     "nav.about":"About","nav.recruit":"Join Us","nav.works":"Projects","nav.partners":"Partners","nav.contact":"Contact",
-    "hero.eyebrow":"LE·R ENTERTAINMENT × LASWI STUDIO","hero.kicker":"Virtual Entertainment <em>Now Hiring</em>","hero.lead":"Dream of being a star? This is a world made for virtual entertainment — trainees, singers, dancers and creators, let's put imagination on stage.","hero.cta1":"Apply Now","hero.cta2":"Meet LE·R","hero.videoSmall":"WELCOME TO","hero.videoBig":"LE·R WORLD","hero.scroll":"SCROLL TO EXPLORE ↓",
-    "about.title1":"Not just a company","about.title2":"But a stage","about.desc":"LE·R is a virtual entertainment company under LaswI Studio, focused on virtual idols, music, dance and content creation.","about.headline":"Every spark deserves to be seen.","about.body":"We redefine entertainment in a virtual way: no borders, no fixed image, just authentic expression. A company for creators and dreamers.","about.tag1":"Virtual Idols","about.tag2":"Original Music","about.tag3":"Stage Projects","about.tag4":"Content","about.card1t":"Virtual only","about.card1d":"For virtual entertainment only. Take it easy, and create with heart.","about.card2t":"Under LaswI Studio","about.card2d":"Work alongside the studio's design, music and technology teams.","about.posterT":"From the official recruitment sheet","about.posterD":"We kept the two READ ME notes from the original poster: this company is for virtual entertainment only, and LE·R belongs to LaswI Studio. Join us, become family.","about.posterLink":"See all roles →",
+    "hero.eyebrow":"STAR ORBIT ENTERTAINMENT","hero.kicker":"Virtual Entertainment <em>Now Hiring</em>","hero.lead":"Dream of being a star? This is a world made for virtual entertainment — trainees, singers, dancers and creators, let's put imagination on stage.","hero.cta1":"Apply Now","hero.cta2":"Meet Star Orbit","hero.videoSmall":"WELCOME TO","hero.videoBig":"STAR ORBIT","hero.scroll":"SCROLL TO EXPLORE ↓",
+    "about.title1":"Not just a company","about.title2":"But a stage","about.desc":"Star Orbit is a virtual entertainment company focused on virtual idols, music, dance and content creation.","about.headline":"Every spark deserves to be seen.","about.body":"We redefine entertainment in a virtual way: no borders, no fixed image, just authentic expression. A company for creators and dreamers.","about.tag1":"Virtual Idols","about.tag2":"Original Music","about.tag3":"Stage Projects","about.tag4":"Content","about.card1t":"Virtual only","about.card1d":"For virtual entertainment only. Take it easy, and create with heart.","about.card2t":"Make your star dream real","about.card2d":"Star Orbit gives every dream its own orbit.",
     "recruit.title1":"Find your","recruit.title2":"spotlight","recruit.desc":"Tap any role for details. There is no standard answer here — only your own way to shine.",
-    "process.title":"How to join","process.desc":"From application to debut, we walk with you.","process.s1t":"Pick a role","process.s1d":"Find the direction you want to try and tap for details.","process.s2t":"Send an email","process.s2d":"Share your ideas, works or self-introduction.","process.s3t":"Chat online","process.s3d":"We'll talk about your style, time and what you want to make.","process.s4t":"Join officially","process.s4d":"Become part of the LE·R family and start your first project.",
+    "process.title":"How to join","process.desc":"From application to debut, we walk with you.","process.s1t":"Pick a role","process.s1d":"Find the direction you want to try and tap for details.","process.s2t":"Send an email","process.s2d":"Share your ideas, works or self-introduction.","process.s3t":"Chat online","process.s3d":"We'll talk about your style, time and what you want to make.","process.s4t":"Join officially","process.s4d":"Become part of the Star Orbit family and start your first project.",
     "works.title":"What we make","works.desc":"Music, stage, visuals — every project is a new world.","works.c1chip":"MUSIC","works.c1t":"Virtual Singer Project","works.c1d":"Build characters with voice, tell stories with music.","works.c2chip":"STAGE","works.c2t":"Stage & Dance","works.c2d":"From choreography to lighting, bring imagination on stage.","works.c3chip":"CONTENT","works.c3t":"Content & Daily Life","works.c3d":"Record family moments and make the virtual world warm.",
-    "partners.title":"Who we play with","contact.title1":"Ready to","contact.title2":"shine?","contact.desc":"Write us an email and tell us which star you want to be in the LE·R family.","footer.note":"A virtual entertainment concept site · Please take it easy",
+    "partners.title":"Who we play with","contact.title1":"Ready to","contact.title2":"shine?","contact.desc":"Write us an email and tell us which star you want to be in the Star Orbit family.","footer.note":"A virtual entertainment concept site · Please take it easy",
     "modal.apply":"Apply by email","modal.close":"Close"
   }
 };
 
 const ROLES = [
-  {icon:"★",key:"trainee",zh:"练习生",tw:"練習生",en:"Trainee",count:"不限人数",countTw:"不限人數",countEn:"Unlimited",age:"10岁以上",ageTw:"10歲以上",ageEn:"10+",color:"blue",wide:false,tall:false},
-  {icon:"♪",key:"singer",zh:"歌手",tw:"歌手",en:"Singer",count:"不限人数",countTw:"不限人數",countEn:"Unlimited",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"mint"},
-  {icon:"♂",key:"dancer",zh:"舞者",tw:"舞者",en:"Dancer",count:"不限人数",countTw:"不限人數",countEn:"Unlimited",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"yellow"},
-  {icon:"♟",key:"manager",zh:"经纪人",tw:"經紀人",en:"Manager",count:"实际情况而定",countTw:"實際情況而定",countEn:"Case by case",age:"实际情况而定",ageTw:"實際情況而定",ageEn:"Case by case",color:"coral"},
-  {icon:"✎",key:"art",zh:"美工",tw:"美工",en:"Visual Artist",count:"5",countTw:"5",countEn:"5",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"white"},
-  {icon:"♛",key:"choreo",zh:"编舞",tw:"編舞",en:"Choreographer",count:"2",countTw:"2",countEn:"2",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"ink"},
-  {icon:"✐",key:"write",zh:"编曲",tw:"編曲",en:"Arranger",count:"2",countTw:"2",countEn:"2",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"blue"},
-  {icon:"✎",key:"lyrics",zh:"写词",tw:"寫詞",en:"Lyricist",count:"2",countTw:"2",countEn:"2",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"mint"},
-  {icon:"✂",key:"edit",zh:"剪辑",tw:"剪輯",en:"Editor",count:"2",countTw:"2",countEn:"2",age:"10岁以上",ageTw:"10歲以上",ageEn:"10+",color:"yellow"},
-  {icon:"◈",key:"coo",zh:"首席运营官",tw:"首席營運官",en:"Chief Operating Officer",count:"1",countTw:"1",countEn:"1",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"coral"},
-  {icon:"▤",key:"cco",zh:"首席内容官",tw:"首席內容官",en:"Chief Content Officer",count:"1",countTw:"1",countEn:"1",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"white"},
-  {icon:"◆",key:"cfo",zh:"艺人经济副总裁",tw:"藝人經濟副總裁",en:"VP, Artist Management",count:"1",countTw:"1",countEn:"1",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"ink"},
-  {icon:"★",key:"ceo",zh:"首席执行官",tw:"首席執行官",en:"Chief Executive Officer",count:"1",countTw:"1",countEn:"1",age:"13岁以上",ageTw:"13歲以上",ageEn:"13+",color:"blue"}
+  {icon:"★",key:"trainee",zh:"练习生",tw:"練習生",en:"Trainee",color:"blue",wide:false,tall:false},
+  {icon:"♪",key:"singer",zh:"歌手",tw:"歌手",en:"Singer",color:"mint"},
+  {icon:"♂",key:"dancer",zh:"舞者",tw:"舞者",en:"Dancer",color:"yellow"},
+  {icon:"♟",key:"manager",zh:"经纪人",tw:"經紀人",en:"Manager",color:"coral"},
+  {icon:"✎",key:"art",zh:"美工",tw:"美工",en:"Visual Artist",color:"white"},
+  {icon:"♛",key:"choreo",zh:"编舞",tw:"編舞",en:"Choreographer",color:"ink"},
+  {icon:"✐",key:"write",zh:"编曲",tw:"編曲",en:"Arranger",color:"blue"},
+  {icon:"✎",key:"lyrics",zh:"写词",tw:"寫詞",en:"Lyricist",color:"mint"},
+  {icon:"✂",key:"edit",zh:"剪辑",tw:"剪輯",en:"Editor",color:"yellow"}
 ];
 
 let currentLang='zh';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 function roleName(r){return currentLang==='zh'?r.zh:currentLang==='zh-TW'?r.tw:r.en}
-function roleCount(r){return currentLang==='zh'?r.count:currentLang==='zh-TW'?r.countTw:r.countEn}
-function roleAge(r){return currentLang==='zh'?r.age:currentLang==='zh-TW'?r.ageTw:r.ageEn}
 
 function renderTiles(){
   $('#tiles').innerHTML=ROLES.map((r,i)=>`<div class="tile ${r.color} ${i===0?'wide feature':''} ${i===3?'tall':''}" data-role="${r.key}">
-    <span class="arrow">↗</span><span class="ico">${r.icon}</span><div><h4>${roleName(r)}</h4><small>${roleCount(r)} · ${roleAge(r)}</small></div>
+    <span class="arrow">↗</span><span class="ico">${r.icon}</span><div><h4>${roleName(r)}</h4></div>
   </div>`).join('');
   $$('.tile').forEach(t=>t.addEventListener('click',()=>openModal(t.dataset.role)));
 }
@@ -382,11 +364,10 @@ function renderTiles(){
 function openModal(key){
   const r=ROLES.find(x=>x.key===key); if(!r)return;
   const t=LANGS[currentLang];
-  const subject=encodeURIComponent(`LE·R 报名 - ${roleName(r)}`);
+  const subject=encodeURIComponent(`星轨报名 - ${roleName(r)}`);
   $('#modalBox').innerHTML=`<button class="close" onclick="document.getElementById('overlay').classList.remove('open')">✕</button>
     <div class="mico">${r.icon}</div><h3>${roleName(r)}</h3>
-    <p>${currentLang==='en'?`This role is part of the LE·R family. Tell us why you want to join.`:currentLang==='zh-TW'?`這個職位屬於 LE·R 家族。告訴我們你為什麼想加入。`:`这个职位属于 LE·R 家族。告诉我们你为什么想加入。`}</p>
-    <div class="meta"><span>${currentLang==='en'?'Headcount':currentLang==='zh-TW'?'人數':'人数'}：${roleCount(r)}</span><span>${currentLang==='en'?'Age':currentLang==='zh-TW'?'年齡':'年龄'}：${roleAge(r)}</span></div>
+    <p>${currentLang==='en'?`This role is part of the Star Orbit family. Tell us why you want to join.`:currentLang==='zh-TW'?`這個職位屬於星轨家族。告訴我們你為什麼想加入。`:`这个职位属于星轨家族。告诉我们你为什么想加入。`}</p>
     <a class="btn primary" href="mailto:3199704668@qq.com?subject=${subject}">${t['modal.apply']} ↗</a>`;
   $('#overlay').classList.add('open');
 }
