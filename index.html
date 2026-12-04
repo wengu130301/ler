@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LE·R 虚拟娱乐公司 | 你的明星梦，在这里开机</title>
+<meta name="description" content="LE·R 虚拟娱乐公司——隶属于 LaswI Studio。虚拟偶像、音乐、舞台与内容创作，让每一个想发光的你被看见。" />
+<link rel="icon" href="assets/ler-logo.png" />
+<style>
+:root{
+  --blue:#1155ff; --blue-dark:#0738c8; --blue-light:#5b8cff; --ink:#0b1024;
+  --mint:#32f0c8; --yellow:#ffd84d; --coral:#ff7a59; --paper:#ffffff;
+  --mist:#f1f5ff; --line:#dce5ff; --shadow:0 24px 60px rgba(17,85,255,.14);
+  --r-xl:48px; --r-lg:36px; --r-md:26px; --r-sm:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden;line-height:1.6}
+.display{font-family:"Arial Black","Helvetica Neue",Impact,"PingFang SC",sans-serif;letter-spacing:-.04em;line-height:.92}
+.modal{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 48px));background:#fff;border:2px solid var(--ink);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 22px;box-shadow:6px 6px 0 var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:12px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;transition:.25s}
+.nav-links a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.lang{display:flex;background:var(--mist);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:7px 11px;font-weight:800;font-size:12px;cursor:pointer;color:#5f6b8a}
+.lang button.active{background:var(--ink);color:#fff}
+.menu-btn{display:none;border:0;background:var(--ink);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;padding:150px 6vw 80px;display:flex;align-items:center;position:relative;background:linear-gradient(135deg,#eef3ff 0%,#fff 45%,#e9fff9 100%);overflow:hidden}
+.hero:before{content:"";position:absolute;width:600px;height:600px;border:70px solid rgba(17,85,255,.07);border-radius:50%;top:-280px;left:-180px}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:60px solid rgba(50,240,200,.10);border-radius:50%;bottom:-220px;right:-100px}
+.hero-grid{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.eyebrow i{width:9px;height:9px;background:var(--mint);border-radius:50%;display:block;box-shadow:0 0 0 5px rgba(50,240,200,.22)}
+.hero h1{font-size:clamp(88px,13vw,190px);margin:26px 0 8px;color:var(--blue);position:relative}
+.hero h1 .cut{-webkit-text-stroke:3px var(--blue);color:transparent}
+.hero h1 .dot{color:var(--yellow);-webkit-text-stroke:0}
+.hero .kicker{font-size:clamp(26px,3vw,44px);font-weight:900;margin:10px 0 18px}
+.hero .kicker em{color:var(--blue);font-style:normal;background:var(--yellow);padding:0 12px;border-radius:12px;transform:rotate(-2deg);display:inline-block}
+.hero p.lead{font-size:17px;color:#4b5878;max-width:510px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);border-radius:999px;padding:15px 28px;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.25s;box-shadow:5px 5px 0 var(--ink)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--mint);transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.hero-media{position:relative}
+.video-card{background:var(--blue);border:3px solid var(--ink);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);position:relative;aspect-ratio:4/3.5}
+.video-card video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.video-label{position:absolute;left:24px;bottom:24px;color:#fff;z-index:2}
+.video-label small{display:block;font-size:12px;letter-spacing:.24em;opacity:.8}
+.video-label strong{font-size:30px;letter-spacing:-.03em}
+.star{position:absolute;color:var(--yellow);font-size:70px;line-height:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.12));animation:float 4s ease-in-out infinite}
+.star.s1{top:-30px;right:-20px;transform:rotate(12deg)}
+.star.s2{bottom:-26px;left:-34px;font-size:44px;color:var(--mint);animation-delay:1s}
+@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:#7c8aa8;letter-spacing:.14em;z-index:2}
+
+/* ---------- sections ---------- */
+section{padding:110px 6vw;position:relative}
+.wrap{width:min(1180px,100%);margin:auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.sec-num{font-size:14px;font-weight:900;color:var(--blue);letter-spacing:.16em;margin-bottom:10px}
+.sec-title{font-size:clamp(40px,5vw,72px);font-weight:900;letter-spacing:-.05em}
+.sec-title span{color:var(--blue)}
+.sec-desc{max-width:380px;color:#63718f;font-size:15px}
+
+/* about */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.about-card{background:var(--blue);color:#fff;border-radius:var(--r-xl);padding:50px;min-height:420px;position:relative;overflow:hidden}
+.about-card:after{content:"LE·R";position:absolute;font-size:220px;font-weight:900;color:rgba(255,255,255,.08);bottom:-60px;right:-30px;letter-spacing:-.08em}
+.about-card h3{font-size:42px;line-height:1.15;margin:22px 0 18px;max-width:520px}
+.about-card p{max-width:470px;opacity:.9;font-size:16px}
+.tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tag{background:#fff;color:var(--blue);border-radius:999px;padding:9px 16px;font-weight:900;font-size:13px}
+.about-side{display:grid;grid-template-rows:1fr 1fr;gap:28px}
+.color-card{border-radius:var(--r-lg);padding:34px;position:relative;overflow:hidden;transition:.3s;cursor:default}
+.color-card:hover{transform:translateY(-8px) rotate(-1deg)}
+.color-card.mint{background:var(--mint)}
+.color-card.yellow{background:var(--yellow)}
+.color-card h4{font-size:28px;font-weight:900;margin-bottom:8px}
+.color-card p{font-size:14px;font-weight:600;opacity:.75}
+.color-card .big-num{position:absolute;right:24px;bottom:4px;font-size:90px;font-weight:900;opacity:.25;line-height:1}
+.poster-card{background:var(--mist);border-radius:var(--r-xl);padding:34px;display:flex;gap:34px;align-items:center;margin-top:28px;border:2px solid var(--line);flex-wrap:wrap}
+.poster-card img{width:180px;border-radius:var(--r-md);box-shadow:0 16px 40px rgba(17,85,255,.2);filter:drop-shadow(0 0 14px rgba(17,85,255,.18))}
+.poster-card .txt{flex:1;min-width:220px}
+.poster-card h4{font-size:28px;margin-bottom:10px}
+.poster-card p{color:#64718f;font-size:15px}
+.poster-card .link{margin-top:16px;display:inline-block;color:var(--blue);font-weight:900;text-decoration:none;border-bottom:3px solid var(--yellow)}
+
+/* recruitment tiles */
+.recruit{background:var(--mist)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:18px}
+.tile{border:2px solid var(--ink);border-radius:var(--r-md);padding:22px;cursor:pointer;position:relative;overflow:hidden;transition:transform .28s,box-shadow .28s;display:flex;flex-direction:column;justify-content:space-between;box-shadow:4px 4px 0 var(--ink)}
+.tile:hover{transform:translateY(-10px) scale(1.02);box-shadow:9px 12px 0 var(--ink);z-index:2}
+.tile .ico{font-size:30px}
+.tile h4{font-size:21px;font-weight:900}
+.tile small{font-size:12px;font-weight:800;opacity:.7;display:block;margin-top:4px}
+.tile .arrow{position:absolute;right:18px;top:16px;font-size:20px;opacity:0;transform:translate(-8px,8px);transition:.25s}
+.tile:hover .arrow{opacity:1;transform:none}
+.tile.blue{background:var(--blue);color:#fff}.tile.mint{background:var(--mint)}.tile.yellow{background:var(--yellow)}.tile.coral{background:var(--coral);color:#fff}.tile.white{background:#fff}.tile.ink{background:var(--ink);color:#fff}.tile.wide{grid-column:span 2}.tile.tall{grid-row:span 2}
+.tile.feature{background:linear-gradient(140deg,var(--blue),#6f9bff);color:#fff}
+.tile.feature h4{font-size:34px}
+.tile.feature:after{content:"✦";position:absolute;font-size:120px;right:-10px;bottom:-30px;opacity:.18}
+
+/* process */
+.process{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step{background:var(--mist);border-radius:var(--r-lg);padding:32px 26px;position:relative;border:2px solid transparent;transition:.25s}
+.step:hover{border-color:var(--blue);transform:translateY(-6px)}
+.step:before{counter-increment:step;content:"0" counter(step);font-size:13px;font-weight:900;color:var(--blue);letter-spacing:.1em}
+.step h4{font-size:22px;margin:16px 0 8px}
+.step p{font-size:14px;color:#697792}
+
+/* works */
+.works{background:var(--ink);color:#fff;overflow:hidden}
+.works .sec-num{color:var(--mint)}
+.works .sec-desc{color:#aab5d4}
+.work-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.work-card{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:320px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;transition:.35s;cursor:pointer}
+.work-card:hover{transform:translateY(-10px) rotate(-1deg)}
+.work-card:nth-child(1){background:var(--blue)}
+.work-card:nth-child(2){background:var(--mint);color:var(--ink)}
+.work-card:nth-child(3){background:var(--coral)}
+.work-card .ghost-text{position:absolute;top:8px;left:14px;font-size:clamp(80px,10vw,140px);font-weight:900;letter-spacing:-.08em;-webkit-text-stroke:2px rgba(255,255,255,.6);color:transparent;opacity:.65}
+.work-card:nth-child(2) .ghost-text{-webkit-text-stroke-color:rgba(11,16,36,.55)}
+.work-card h4{font-size:26px;position:relative}
+.work-card p{font-size:14px;opacity:.85;position:relative}
+.work-card .chip{position:absolute;top:20px;right:20px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:900}
+
+/* partners */
+.partners{background:#fff;text-align:center}
+.partner-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.partner{background:var(--mist);border:2px solid var(--line);border-radius:var(--r-md);padding:24px 36px;font-weight:900;font-size:20px;transition:.25s;min-width:180px}
+.partner:hover{background:var(--blue);color:#fff;border-color:var(--ink);transform:rotate(-3deg) scale(1.05)}
+.partner span{display:block;font-size:11px;letter-spacing:.14em;opacity:.6;font-weight:700;margin-top:4px}
+
+/* contact */
+.contact{background:var(--yellow);text-align:center;padding:100px 6vw}
+.contact h2{font-size:clamp(46px,7vw,96px);font-weight:900;letter-spacing:-.06em}
+.contact h2 span{-webkit-text-stroke:3px var(--ink);color:transparent}
+.contact p{max-width:520px;margin:20px auto 30px;font-size:17px;font-weight:600}
+.mail{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:18px 34px;font-size:20px;font-weight:900;text-decoration:none;box-shadow:6px 6px 0 var(--blue);transition:.25s}
+.mail:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--blue)}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:50px 6vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+footer a{color:var(--mint);text-decoration:none}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(11,16,36,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.overlay.open{display:flex}
+.modal-box{background:#fff;border:3px solid var(--ink);border-radius:var(--r-xl);max-width:520px;width:100%;padding:40px;box-shadow:10px 10px 0 var(--blue);position:relative}
+.modal-box .close{position:absolute;top:18px;right:18px;border:0;background:var(--mist);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.modal-box .mico{font-size:42px}
+.modal-box h3{font-size:34px;margin:10px 0}
+.modal-box p{color:#64718f;margin-bottom:12px}
+.modal-box .meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.modal-box .meta span{background:var(--mist);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}
+.modal-box .btn{box-shadow:4px 4px 0 var(--ink)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border:2px solid var(--ink);border-radius:24px;flex-direction:column;padding:12px;box-shadow:5px 5px 0 var(--ink)}
+  .nav-links.show{display:flex}
+  .menu-btn{display:block}
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .steps,.work-grid{grid-template-columns:1fr 1fr}
+  .hero{padding-top:130px}
+}
+@media(max-width:560px){
+  section{padding:76px 5vw}
+  .hero h1{font-size:82px}
+  .tiles{grid-template-columns:1fr;grid-auto-rows:140px}
+  .tile.wide{grid-column:span 1}.tile.tall{grid-row:span 1}
+  .steps,.work-grid{grid-template-columns:1fr}
+  .about-card{padding:30px}
+  .about-card h3{font-size:32px}
+  .nav{top:12px;width:calc(100% - 24px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><img src="assets/ler-logo.png" alt="LE·R"><span>LE·R</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" data-i18n="nav.about">关于我们</a>
+    <a href="#recruit" data-i18n="nav.recruit">加入我们</a>
+    <a href="#works" data-i18n="nav.works">企划作品</a>
+    <a href="#partners" data-i18n="nav.partners">合作伙伴</a>
+    <a href="#contact" data-i18n="nav.contact">联系我们</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="lang"><button class="active" data-lang="zh">简</button><button data-lang="zh-TW">繁</button><button data-lang="en">EN</button></div>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><i></i><span data-i18n="hero.eyebrow">LE·R 娱乐 × LaswI Studio</span></span>
+      <h1 class="display"><span class="cut">LE</span><span class="dot">·</span><span class="cut">R</span></h1>
+      <div class="kicker" data-i18n="hero.kicker">虚拟娱乐公司 <em>招聘中</em></div>
+      <p class="lead" data-i18n="hero.lead">你有明星梦吗？这里是一个只供虚拟娱乐的世界——练习生、歌手、舞者、创作者，和我们一起把想象搬上舞台。</p>
+      <div class="hero-actions">
+        <a href="#recruit" class="btn primary"><span data-i18n="hero.cta1">立即报名</span> ↗</a>
+        <a href="#about" class="btn ghost"><span data-i18n="hero.cta2">了解 LE·R</span> ↓</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="video-card">
+        <video autoplay muted loop playsinline poster="assets/hello-poster.jpg">
+          <source src="assets/hello.mp4" type="video/mp4">
+        </video>
+        <div class="video-label"><small data-i18n="hero.videoSmall">WELCOME TO</small><strong data-i18n="hero.videoBig">LE·R WORLD</strong></div>
+      </div>
+      <div class="star s1">✦</div><div class="star s2">✧</div>
+    </div>
+  </div>
+  <div class="scroll-hint" data-i18n="hero.scroll">SCROLL TO EXPLORE ↓</div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">01 / ABOUT</div><h2 class="sec-title"><span data-i18n="about.title1">不只是公司</span><br><span data-i18n="about.title2">更是一个舞台</span></h2></div>
+      <p class="sec-desc" data-i18n="about.desc">LE·R 隶属于 LaswI Studio，是一间专注于虚拟偶像、音乐、舞蹈与内容创作的虚拟娱乐公司。</p>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <span class="eyebrow" style="background:#fff;color:var(--blue)">LE·R / VIRTUAL ENTERTAINMENT</span>
+        <h3 data-i18n="about.headline">让每一个想发光的你，都被看见。</h3>
+        <p data-i18n="about.body">我们以虚拟的方式重新定义娱乐：不设边界、不限外形、只真实地表达。这里是属于创作者和梦想家的公司。</p>
+        <div class="tag-row"><span class="tag" data-i18n="about.tag1">虚拟偶像</span><span class="tag" data-i18n="about.tag2">原创音乐</span><span class="tag" data-i18n="about.tag3">舞台企划</span><span class="tag" data-i18n="about.tag4">内容创作</span></div>
+      </div>
+      <div class="about-side">
+        <div class="color-card mint"><h4 data-i18n="about.card1t">只供虚拟娱乐</h4><p data-i18n="about.card1d">请勿上升高度，不喜勿喷。我们认真做梦，也认真创作。</p><div class="big-num">01</div></div>
+        <div class="color-card yellow"><h4 data-i18n="about.card2t">LaswI Studio 旗下</h4><p data-i18n="about.card2d">与 Studio 的设计、音乐和技术团队一起工作。</p><div class="big-num">02</div></div>
+      </div>
+    </div>
+    <div class="poster-card reveal">
+      <img src="assets/recruit-poster.jpg" alt="LE·R 招聘海报">
+      <div class="txt"><h4 data-i18n="about.posterT">来自官方招聘表的说明</h4><p data-i18n="about.posterD">我们保留了原招聘海报里的两条 READ ME：本公司仅供虚拟娱乐，请勿上升高度；本公司隶属于 LaswI Studio 旗下。加入了你，就是 LE·R 家族的一员。</p><a class="link" href="#recruit" data-i18n="about.posterLink">查看全部职位 →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="recruit" id="recruit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-num">02 / JOIN US</div><h2 class="sec-title"><span data-i18n="recruit.title1">找到你的</span><br><span data-i18n="recruit.title2">专属位置</span></h2></div>
+      <p class="sec-desc" data-i18n="recruit.desc">点击任意职位查看详情。这里没有标准答案，只有属于你的发光方式。</p>
+    </div>
+    <div class="tiles reveal" id="tiles"></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="sec-num">03 / PROCESS</div><h2 class="sec-title" data-i18n="process.title">加入流程</h2></div><p class="sec-desc" data-i18n="process.desc">从投递到出道，每一步都有人陪你走。</p></div>
+    <div class="steps reveal">
+      <div class="step"><h4 data-i18n="process.s1t">选择职位</h4><p data-i18n="process.s1d">在上方找到你想尝试的方向，点击查看详情。</p></div>
+      <div class="step"><h4 data-i18n="process.s2t">发送邮件</h4><p data-i18n="process.s2d">把你的想法、作品或自我介绍发给我们。</p></div>
+      <div class="step"><h4 data-i18n="process.s3t">线上沟通</h4><p data-i18n="process.s3d">我们会与你聊一聊风格、时间和想做的事。</p></div>
+      <div class="step"><h4 data-i18n="process.s4t">正式加入</h4><p data-i18n="process.s4d">签下 LE·R 家族的身份，开启你的第一支企划。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="sec-num">04 / PROJECTS</div><h2 class="sec-title" data-i18n="works.title">我们在做的事</h2></div><p class="sec-desc" data-i18n="works.desc">音乐、舞台、视觉——每个企划都是一个新世界。</p></div>
+    <div class="work-grid reveal">
+      <div class="work-card"><span class="chip" data-i18n="works.c1chip">MUSIC</span><div class="ghost-text">AI</div><h4 data-i18n="works.c1t">虚拟歌手企划</h4><p data-i18n="works.c1d">用声音塑造角色，用音乐讲述故事。</p></div>
+      <div class="work-card"><span class="chip" data-i18n="works.c2chip">STAGE</span><div class="ghost-text">DANCE</div><h4 data-i18n="works.c2t">舞台与舞蹈</h4><p data-i18n="works.c2d">从编舞到灯光，把想象搬上舞台。</p></div>
+      <div class="work-card"><span class="chip" data-i18n="works.c3chip">CONTENT</span><div class="ghost-text">VLOG</div><h4 data-i18n="works.c3t">内容与日常</h4><p data-i18n="works.c3d">记录家族日常，让虚拟世界有温度。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="wrap reveal">
+    <div class="sec-num">05 / PARTNERS</div><h2 class="sec-title" data-i18n="partners.title">和谁一起玩</h2>
+    <div class="partner-row">
+      <div class="partner">LaswI Studio<span>PARENT STUDIO</span></div>
+      <div class="partner">HayMusic<span>MUSIC LABEL</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="reveal">
+    <h2><span data-i18n="contact.title1">准备好</span> <span data-i18n="contact.title2">发光了吗？</span></h2>
+    <p data-i18n="contact.desc">给我们写封邮件，告诉我们你想成为 LE·R 家族的哪一颗星。</p>
+    <a class="mail" href="mailto:3199704668@qq.com">3199704668@qq.com ✉</a>
+  </div>
+</section>
+
+<footer><div>© 2026 LE·R Entertainment · LaswI Studio</div><div data-i18n="footer.note">本站为虚拟娱乐设定展示 · 请勿上升高度</div><div><a href="#top">Back to top ↑</a></div></footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+const LANGS = {
+  zh:{
+    "nav.about":"关于我们","nav.recruit":"加入我们","nav.works":"企划作品","nav.partners":"合作伙伴","nav.contact":"联系我们",
+    "hero.eyebrow":"LE·R 娱乐 × LaswI Studio","hero.kicker":"虚拟娱乐公司 <em>招聘中</em>","hero.lead":"你有明星梦吗？这里是一个只供虚拟娱乐的世界——练习生、歌手、舞者、创作者，和我们一起把想象搬上舞台。","hero.cta1":"立即报名","hero.cta2":"了解 LE·R","hero.videoSmall":"WELCOME TO","hero.videoBig":"LE·R WORLD","hero.scroll":"SCROLL TO EXPLORE ↓",
+    "about.title1":"不只是公司","about.title2":"更是一个舞台","about.desc":"LE·R 隶属于 LaswI Studio，是一间专注于虚拟偶像、音乐、舞蹈与内容创作的虚拟娱乐公司。","about.headline":"让每一个想发光的你，都被看见。","about.body":"我们以虚拟的方式重新定义娱乐：不设边界、不限外形，只真实地表达。这里是属于创作者和梦想家的公司。","about.tag1":"虚拟偶像","about.tag2":"原创音乐","about.tag3":"舞台企划","about.tag4":"内容创作","about.card1t":"只供虚拟娱乐","about.card1d":"请勿上升高度，不喜勿喷。我们认真做梦，也认真创作。","about.card2t":"LaswI Studio 旗下","about.card2d":"与 Studio 的设计、音乐和技术团队一起工作。","about.posterT":"来自官方招聘表的说明","about.posterD":"我们保留了原招聘海报里的两条 READ ME：本公司仅供虚拟娱乐，请勿上升高度；本公司隶属于 LaswI Studio 旗下。加入了你，就是 LE·R 家族的一员。","about.posterLink":"查看全部职位 →",
+    "recruit.title1":"找到你的","recruit.title2":"专属位置","recruit.desc":"点击任意职位查看详情。这里没有标准答案，只有属于你的发光方式。",
+    "process.title":"加入流程","process.desc":"从投递到出道，每一步都有人陪你走。","process.s1t":"选择职位","process.s1d":"在上方找到你想尝试的方向，点击查看详情。","process.s2t":"发送邮件","process.s2d":"把你的想法、作品或自我介绍发给我们。","process.s3t":"线上沟通","process.s3d":"我们会与你聊一聊风格、时间和想做的事。","process.s4t":"正式加入","process.s4d":"签下 LE·R 家族的身份，开启你的第一支企划。",
+    "works.title":"我们在做的事","works.desc":"音乐、舞台、视觉——每个企划都是一个新世界。","works.c1chip":"MUSIC","works.c1t":"虚拟歌手企划","works.c1d":"用声音塑造角色，用音乐讲述故事。","works.c2chip":"STAGE","works.c2t":"舞台与舞蹈","works.c2d":"从编舞到灯光，把想象搬上舞台。","works.c3chip":"CONTENT","works.c3t":"内容与日常","works.c3d":"记录家族日常，让虚拟世界有温度。",
+    "partners.title":"和谁一起玩","contact.title1":"准备好","contact.title2":"发光了吗？","contact.desc":"给我们写封邮件，告诉我们你想成为 LE·R 家族的哪一颗星。","footer.note":"本站为虚拟娱乐设定展示 · 请勿上升高度",
+    "modal.apply":"邮件报名","modal.close":"关闭"
+  },
+  "zh-TW":{
+    "nav.about":"關於我們","nav.recruit":"加入我們","nav.works":"企劃作品","nav.partners":"合作夥伴","nav.contact":"聯繫我們",
+    "hero.eyebrow":"LE·R 娛樂 × LaswI Studio","hero.kicker":"虛擬娛樂公司 <em>招聘中</em>","hero.lead":"你有明星夢嗎？這裡是一個只供虛擬娛樂的世界——練習生、歌手、舞者、創作者，和我們一起把想像搬上舞台。","hero.cta1":"立即報名","hero.cta2":"了解 LE·R","hero.videoSmall":"WELCOME TO","hero.videoBig":"LE·R WORLD","hero.scroll":"SCROLL TO EXPLORE ↓",
+    "about.title1":"不只是公司","about.title2":"更是一個舞台","about.desc":"LE·R 隸屬於 LaswI Studio，是一間專注於虛擬偶像、音樂、舞蹈與內容創作的虛擬娛樂公司。","about.headline":"讓每一個想發光的你，都被看見。","about.body":"我們以虛擬的方式重新定義娛樂：不設邊界、不限外形，只真實地表達。這裡是屬於創作者和夢想家的公司。","about.tag1":"虛擬偶像","about.tag2":"原創音樂","about.tag3":"舞台企劃","about.tag4":"內容創作","about.card1t":"只供虛擬娛樂","about.card1d":"請勿上升高度，不喜勿噴。我們認真做夢，也認真創作。","about.card2t":"LaswI Studio 旗下","about.card2d":"與 Studio 的設計、音樂和技術團隊一起工作。","about.posterT":"來自官方招聘表的說明","about.posterD":"我們保留了原招聘海報裡的兩條 READ ME：本公司僅供虛擬娛樂，請勿上升高度；本公司隸屬於 LaswI Studio 旗下。加入了你，就是 LE·R 家族的一員。","about.posterLink":"查看全部職位 →",
+    "recruit.title1":"找到你的","recruit.title2":"專屬位置","recruit.desc":"點擊任意職位查看詳情。這裡沒有標準答案，只有屬於你的發光方式。",
+    "process.title":"加入流程","process.desc":"從投遞到出道，每一步都有人陪你走。","process.s1t":"選擇職位","process.s1d":"在上方找到你想嘗試的方向，點擊查看詳情。","process.s2t":"發送郵件","process.s2d":"把你的想法、作品或自我介紹發給我們。","process.s3t":"線上溝通","process.s3d":"我們會與你聊一聊風格、時間和想做的事。","process.s4t":"正式加入","process.s4d":"簽下 LE·R 家族的身份，開啟你的第一支企劃。",
+    "works.title":"我們在做的事","works.desc":"音樂、舞台、視覺——每個企劃都是一個新世界。","works.c1chip":"MUSIC","works.c1t":"虛擬歌手企劃","works.c1d":"用聲音塑造角色，用音樂講述故事。","works.c2chip":"STAGE","works.c2t":"舞台與舞蹈","works.c2d":"從編舞到燈光，把想像搬上舞台。","works.c3chip":"CONTENT","works.c3t":"內容與日常","works.c3d":"記錄家族日常，讓虛擬世界有溫度。",
+    "partners.title":"和誰一起玩","contact.title1":"準備好","contact.title2":"發光了嗎？","contact.desc":"給我們寫封郵件，告訴我們你想成為 LE·R 家族的哪一颗星。","footer.note":"本站為虛擬娛樂設定展示 · 請勿上升高度",
+    "modal.apply":"郵件報名","modal.close":"關閉"
+  },
+  en:{
+    "nav.about":"About","nav.recruit":"Join Us","nav.works":"Projects","nav.partners":"Partners","nav.contact":"Contact",
+    "hero.eyebrow":"LE·R ENTERTAINMENT × LASWI STUDIO","hero.kicker":"Virtual Entertainment <em>Now Hiring</em>","hero.lead":"Dream of being a star? This is a world made for virtual entertainment — trainees, singers, dancers and creators, let's put imagination on stage.","hero.cta1":"Apply Now","hero.cta2":"Meet LE·R","hero.videoSmall":"WELCOME TO","hero.videoBig":"LE·R WORLD","hero.scroll":"SCROLL TO EXPLORE ↓",
+    "about.title1":"Not just a company","about.title2":"But a stage","about.desc":"LE·R is a virtual entertainment company under LaswI Studio, focused on virtual idols, music, dance and content creation.","about.headline":"Every spark deserves to be seen.","about.body":"We redefine entertainment in a virtual way: no borders, no fixed image, just authentic expression. A company for creators and dreamers.","about.tag1":"Virtual Idols","about.tag2":"Original Music","about.tag3":"Stage Projects","about.tag4":"Content","about.card1t":"Virtual only","about.card1d":"For virtual entertainment only. Take it easy, and create with heart.","about.card2t":"Under LaswI Studio","about.card2d":"Work alongside the studio's design, music and technology teams.","about.posterT":"From the official recruitment sheet","about.posterD":"We kept the two READ ME notes from the original poster: this company is for virtual entertainment only, and LE·R belongs to LaswI Studio. Join us, become family.","about.posterLink":"See all roles →",
+    "recruit.title1":"Find your","recruit.title2":"spotlight","recruit.desc":"Tap any role for details. There is no standard answer here — only your own way to shine.",
+    "process.title":"How to join","process.desc":"From application to debut, we walk with you.","process.s1t":"Pick a role","process.s1d":"Find the direction you want to try and tap for details.","process.s2t":"Send an email","process.s2d":"Share your ideas, works or self-introduction.","process.s3t":"Chat online","process.s3d":"We'll talk about your style, time and what you want to make.","process.s4t":"Join officially","process.s4d":"Become part of the LE·R family and start your first project.",
+    "works.title":"What we make","works.desc":"Music, stage, visuals — every project is a new world.","works.c1chip":"MUSIC","works.c1t":"Virtual Singer Project","works.c1d":"Build characters with voice, tell stories with music.","works.c2chip":"STAGE","works.c2t":"Stage & Dance","works.c2d":"From choreography to lighting, bring imagination on stage.","works.c3chip":"CONTENT","works.c3t":"Content & Daily Life","works.c3d":"Record family moments and make the virtual world warm.",
+    "partners.title":"Who we play with","contact.title1":"Ready to","contact.title2":"shine?","contact.desc":"Write us an email and tell us which star you want to be in the LE·R family.","footer.note":"A virtual entertainment concept site · Please take it easy",
+    "modal.apply":"Apply by email","modal.close":"Close"
+  }
+};
+
+const ROLES = [
+  {icon:"★",key:"trainee",zh:"练习生",tw:"練習生",en:"Trainee",count:"不限人数",countTw:"不限人數",countEn:"Unlimited",age:"10岁以上",ageTw:"10歲以上",ageEn:"10+",color:"blue",wide:false,tall:false},
+  {icon:"♪",key:"singer",zh:"歌手",tw:"歌手",en:"Singer",count:"不限人数",countTw:"不限人數",countEn:"Unlimited",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"mint"},
+  {icon:"♂",key:"dancer",zh:"舞者",tw:"舞者",en:"Dancer",count:"不限人数",countTw:"不限人數",countEn:"Unlimited",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"yellow"},
+  {icon:"♟",key:"manager",zh:"经纪人",tw:"經紀人",en:"Manager",count:"实际情况而定",countTw:"實際情況而定",countEn:"Case by case",age:"实际情况而定",ageTw:"實際情況而定",ageEn:"Case by case",color:"coral"},
+  {icon:"✎",key:"art",zh:"美工",tw:"美工",en:"Visual Artist",count:"5",countTw:"5",countEn:"5",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"white"},
+  {icon:"♛",key:"choreo",zh:"编舞",tw:"編舞",en:"Choreographer",count:"2",countTw:"2",countEn:"2",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"ink"},
+  {icon:"✐",key:"write",zh:"编曲",tw:"編曲",en:"Arranger",count:"2",countTw:"2",countEn:"2",age:"11岁以上",ageTw:"11歲以上",ageEn:"11+",color:"blue"},
+  {icon:"✎",key:"lyrics",zh:"写词",tw:"寫詞",en:"Lyricist",count:"2",countTw:"2",countEn:"2",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"mint"},
+  {icon:"✂",key:"edit",zh:"剪辑",tw:"剪輯",en:"Editor",count:"2",countTw:"2",countEn:"2",age:"10岁以上",ageTw:"10歲以上",ageEn:"10+",color:"yellow"},
+  {icon:"◈",key:"coo",zh:"首席运营官",tw:"首席營運官",en:"Chief Operating Officer",count:"1",countTw:"1",countEn:"1",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"coral"},
+  {icon:"▤",key:"cco",zh:"首席内容官",tw:"首席內容官",en:"Chief Content Officer",count:"1",countTw:"1",countEn:"1",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"white"},
+  {icon:"◆",key:"cfo",zh:"艺人经济副总裁",tw:"藝人經濟副總裁",en:"VP, Artist Management",count:"1",countTw:"1",countEn:"1",age:"12岁以上",ageTw:"12歲以上",ageEn:"12+",color:"ink"},
+  {icon:"★",key:"ceo",zh:"首席执行官",tw:"首席執行官",en:"Chief Executive Officer",count:"1",countTw:"1",countEn:"1",age:"13岁以上",ageTw:"13歲以上",ageEn:"13+",color:"blue"}
+];
+
+let currentLang='zh';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+function roleName(r){return currentLang==='zh'?r.zh:currentLang==='zh-TW'?r.tw:r.en}
+function roleCount(r){return currentLang==='zh'?r.count:currentLang==='zh-TW'?r.countTw:r.countEn}
+function roleAge(r){return currentLang==='zh'?r.age:currentLang==='zh-TW'?r.ageTw:r.ageEn}
+
+function renderTiles(){
+  $('#tiles').innerHTML=ROLES.map((r,i)=>`<div class="tile ${r.color} ${i===0?'wide feature':''} ${i===3?'tall':''}" data-role="${r.key}">
+    <span class="arrow">↗</span><span class="ico">${r.icon}</span><div><h4>${roleName(r)}</h4><small>${roleCount(r)} · ${roleAge(r)}</small></div>
+  </div>`).join('');
+  $$('.tile').forEach(t=>t.addEventListener('click',()=>openModal(t.dataset.role)));
+}
+
+function openModal(key){
+  const r=ROLES.find(x=>x.key===key); if(!r)return;
+  const t=LANGS[currentLang];
+  const subject=encodeURIComponent(`LE·R 报名 - ${roleName(r)}`);
+  $('#modalBox').innerHTML=`<button class="close" onclick="document.getElementById('overlay').classList.remove('open')">✕</button>
+    <div class="mico">${r.icon}</div><h3>${roleName(r)}</h3>
+    <p>${currentLang==='en'?`This role is part of the LE·R family. Tell us why you want to join.`:currentLang==='zh-TW'?`這個職位屬於 LE·R 家族。告訴我們你為什麼想加入。`:`这个职位属于 LE·R 家族。告诉我们你为什么想加入。`}</p>
+    <div class="meta"><span>${currentLang==='en'?'Headcount':currentLang==='zh-TW'?'人數':'人数'}：${roleCount(r)}</span><span>${currentLang==='en'?'Age':currentLang==='zh-TW'?'年齡':'年龄'}：${roleAge(r)}</span></div>
+    <a class="btn primary" href="mailto:3199704668@qq.com?subject=${subject}">${t['modal.apply']} ↗</a>`;
+  $('#overlay').classList.add('open');
+}
+$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')e.currentTarget.classList.remove('open')});
+
+function setLang(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang==='zh-TW'?'zh-Hant':lang==='en'?'en':'zh-CN';
+  $$('[data-i18n]').forEach(el=>{const v=LANGS[lang][el.dataset.i18n];if(v!==undefined)el.innerHTML=v});
+  $$('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  renderTiles();
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+$('#menuBtn').addEventListener('click',()=>$('#navLinks').classList.toggle('show'));
+$$('.nav-links a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('show')));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+renderTiles();
+</script>
+</body>
+</html>
